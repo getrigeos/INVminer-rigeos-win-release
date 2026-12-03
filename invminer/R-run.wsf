@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<job>
+<script language="JScript" src="vendor/json3.js"/>
+<script language="JScript" src="R-io.js"/>
+<script language="JScript"><![CDATA[
+// R-run: build the final launch plan for INVminer.
+// - NEB runs bundled invminer-neb.exe directly so request.pid matches neb-stats.json's pid
+//   and RigeOS Win Client's job object controls the mining process directly.
+// - Proxima / QUAN / NOID run invminer.exe with the client-assigned local HTTP API port/token.
+var request = readRequest();
+var state = request.state || {};
+var coin = state.coin || "";
+var rawArgs = state.args || [];
+var args = [];
+for (var i = 0; i < rawArgs.length; i++) {
+    args.push(String(rawArgs[i]));
+}
+
+function joinWin(base, leaf) {
+    return base.replace(/[\\\/]+$/, "") + "\\" + leaf;
+}
+
+function ensureDir(fso, dirPath) {
+    if (!dirPath || fso.FolderExists(dirPath)) return;
+    var parent = fso.GetParentFolderName(dirPath);
+    if (parent && parent !== dirPath && !fso.FolderExists(parent)) {
+        ensureDir(fso, parent);
+    }
+    if (!fso.FolderExists(dirPath)) {
+        fso.CreateFolder(dirPath);
+    }
+}
+
+function removeIfExists(fso, path) {
+    try {
+        if (fso.FileExists(path)) fso.DeleteFile(path, true);
+    } catch (e) {
+        // Ignore cleanup failure; R-stats also validates PID and file freshness.
+    }
+}
+
+if (coin === "neb") {
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    var dataDir = request.data_dir || request.package_dir;
+    ensureDir(fso, dataDir);
+    var statsFile = joinWin(dataDir, "neb-stats.json");
+    removeIfExists(fso, statsFile);
+    removeIfExists(fso, joinWin(dataDir, "neb-stats.tmp"));
+
+    var datasetFile = joinWin(request.package_dir, "neb-datasets.bin");
+    args.push("--dataset", datasetFile, "--plain", "--stats", statsFile);
+    reply({
+        executable: "invminer-neb.exe",
+        args: args
+    });
+} else {
+    var api = request.api || {};
+    if (api.port !== undefined && api.port !== null && String(api.port) !== "") {
+        args.push("--api-port", String(api.port));
+    }
+    if (typeof api.token === "string" && api.token.length > 0) {
+        args.push("--api-token", api.token);
+    }
+    reply({
+        args: args
+    });
+}
+]]></script>
+</job>

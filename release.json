@@ -1,0 +1,33 @@
+{
+  "miner": "INVminer",
+  "version": "2.2.0.47",
+  "repo": "getrigeos/INVminer-rigeos-win-release",
+  "coins": [
+    "NEB",
+    "PROX",
+    "PROXIMA",
+    "QUAN",
+    "NOID"
+  ],
+  "upstream": {
+    "release_url": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.2.0.47",
+    "url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.2.0.47/invminer-v2.2.0.47-windows-x86_64.zip",
+    "sha256": "c95940fb250a46be0c514329c8e84544e91d2a49ef86f3116a1f7bf3af00e6b5",
+    "exe": "invminer/invminer.exe",
+    "exe_sha256": "d2f7eee17731855c4813bd29d42ec149ad8b77c0401f766b9bb1a9946f1a0d18",
+    "includes": [
+      "invminer/invminer-neb.exe",
+      "invminer/neb-datasets.bin",
+      "invminer/BUILD-INFO.json",
+      "invminer/EULA.txt",
+      "invminer/LICENSE-NEB-Apache-2.0",
+      "invminer/NOTICE-NEB",
+      "invminer/THIRD-PARTY-NOTICES.txt"
+    ],
+    "include_sha256": {
+      "invminer/invminer-neb.exe": "8ed436e3da315e950b484a2ed272f450db253cdfaf4b4a91eccb5c9a30012ff4",
+      "invminer/neb-datasets.bin": "57e22a4b8aacecb2ebae62f76307ddccb04198ed5c4ba15c1dee90ca7a7c2174"
+    }
+  },
+  "url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.2.0.47/INVminer-rigeos-win-2.2.0.47.zip"
+}

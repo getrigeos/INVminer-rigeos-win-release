@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<job>
+<script language="JScript" src="vendor/json3.js"/>
+<script language="JScript" src="R-io.js"/>
+<script language="JScript"><![CDATA[
+// R-config: translate a RigeOS Win Client flight sheet into INVminer CLI arguments.
+// Supports NEB (invminer-neb.exe), Proxima, QUAN, and NOID (invminer.exe).
+var request = readRequest();
+var flight = request.flight || {};
+
+var COIN_MAP = {
+    neb: "neb",
+    nebhash: "neb",
+    nebhash2: "neb",
+    prox: "proxima",
+    proxima: "proxima",
+    "proxima-v6": "proxima",
+    quan: "quan",
+    quantus: "quan",
+    poseidon2: "quan",
+    noid: "noid",
+    parano1d: "noid"
+};
+
+var ALGO_LABELS = {
+    neb: "nebhash",
+    proxima: "proxima",
+    quan: "quan",
+    noid: "noid"
+};
+
+function trim(s) {
+    return typeof s === "string" ? s.replace(/^\s+|\s+$/g, "") : "";
+}
+
+function fail(message) {
+    WScript.StdErr.WriteLine("R-config: " + message);
+    WScript.Quit(1);
+}
+
+var rawAlgo = trim(flight.algorithm).toLowerCase();
+var rawCoin = trim(flight.coin).toLowerCase();
+var coin = COIN_MAP[rawAlgo] || COIN_MAP[rawCoin] || "";
+if (!coin) {
+    fail("unsupported coin/algorithm: coin=" + rawCoin + " algorithm=" + rawAlgo);
+}
+
+var pools = flight.pools || [];
+if (!pools.length) {
+    fail("flight.pools must contain at least one pool URL");
+}
+
+var login = trim(flight.login) || trim(flight.account);
+if (!login) {
+    fail("flight.login/account is required");
+}
+var worker = trim(flight.worker);
+
+var args = ["--coin", coin];
+for (var i = 0; i < pools.length; i++) {
+    var pool = trim(String(pools[i]));
+    if (pool) args.push("-o", pool);
+}
+
+if (coin === "neb") {
+    args.push("-u", login);
+    if (worker) args.push("-w", worker);
+} else {
+    // invminer.exe (proxima/quan/noid) takes worker via wallet.worker in -u (no --worker flag).
+    var user = login;
+    if (worker && user.indexOf(".") < 0) {
+        user = user + "." + worker;
+    }
+    args.push("-u", user);
+}
+
+var password = typeof flight.password === "string" ? flight.password : "";
+if (password.length > 0) {
+    args.push("-p", password);
+}
+
+// --pool-failover-mode is supported by neb, proxima, and noid (not quan).
+var failoverMode = trim(flight.failover_mode).toLowerCase();
+if ((coin === "neb" || coin === "proxima" || coin === "noid") &&
+    (failoverMode === "primary" || failoverMode === "rotate")) {
+    args.push("--pool-failover-mode", failoverMode);
+}
+
+var backends = flight.backends || {};
+var cpuOnly = (backends.cpu === true && backends.cuda === false);
+if (cpuOnly && coin === "noid") {
+    args.push("--cpu-only");
+} else if (cpuOnly && coin === "neb") {
+    args.push("--cpu");
+} else {
+    var devices = trim(flight.devices);
+    if (devices && devices.toLowerCase() !== "all") {
+        args.push("-d", devices);
+    }
+}
+
+var extra = flight.extra_args || [];
+for (var j = 0; j < extra.length; j++) {
+    args.push(String(extra[j]));
+}
+
+reply({
+    coin: coin,
+    algorithm: ALGO_LABELS[coin],
+    cpu_only: cpuOnly,
+    args: args
+});
+]]></script>
+</job>

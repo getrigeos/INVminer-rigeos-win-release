@@ -1,0 +1,72 @@
+{
+  "hooks": {
+    "config": "R-config.wsf",
+    "run": "R-run.wsf",
+    "stats": "R-stats.wsf"
+  },
+  "devices_kind": "mixed",
+  "algorithms": {
+    "NEB": "neb",
+    "PROX": "proxima",
+    "PROXIMA": "proxima",
+    "QUAN": "quan",
+    "NOID": "noid"
+  },
+  "algorithm_aliases": {
+    "nebhash": "neb",
+    "nebhash2": "neb",
+    "prox": "proxima",
+    "proxima-v6": "proxima",
+    "quantus": "quan",
+    "poseidon2": "quan",
+    "parano1d": "noid"
+  },
+  "pool_format": "stratum",
+  "tls": true,
+  "pool_schemes": [
+    "stratum+ssl",
+    "stratum+tcp"
+  ],
+  "wire_login": "wallet.worker",
+  "failover": "selectable",
+  "reserved_prefixes": [
+    "--coin",
+    "-a",
+    "--pool",
+    "-o",
+    "--user",
+    "-u",
+    "--worker",
+    "-w",
+    "--pass",
+    "-p",
+    "--devices",
+    "-d",
+    "--device",
+    "--pool-failover-mode",
+    "--api-port",
+    "--api-token",
+    "--stats",
+    "--dataset",
+    "--plain",
+    "--config",
+    "--help",
+    "-h",
+    "--version",
+    "-V",
+    "--build-info",
+    "--self-test",
+    "--selftest",
+    "--benchmark",
+    "--oc-",
+    "--power-limit",
+    "--gpu-core-offset",
+    "--gpu-memory-offset",
+    "--lock-core",
+    "--locked-core-clock",
+    "--lock-mem",
+    "--temp-limit",
+    "--temp-stop",
+    "--fee-percent"
+  ]
+}

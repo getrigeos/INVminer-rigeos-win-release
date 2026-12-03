@@ -1,0 +1,23 @@
+{
+  "name": "NOID.INVminer.innovlab.win.2.2.0.47",
+  "coin": "NOID",
+  "items": [
+    {
+      "miner": "custom",
+      "pool_urls": [
+        "stratum+ssl://eu.innovlab.cc:19601"
+      ],
+      "miner_config": {
+        "miner": "INVminer",
+        "software_version": "2.2.0.47",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.2.0.47/INVminer-rigeos-win-2.2.0.47.zip",
+        "cuda": true,
+        "cpu": false,
+        "opencl": false,
+        "template": "%WAL%.%WORKER_NAME%",
+        "url": "stratum+ssl://eu.innovlab.cc:19601",
+        "pass": "x"
+      }
+    }
+  ]
+}

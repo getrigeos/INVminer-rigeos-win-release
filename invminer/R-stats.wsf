@@ -1,0 +1,195 @@
+<?xml version="1.0"?>
+<job>
+<script language="JScript" src="vendor/json3.js"/>
+<script language="JScript" src="R-io.js"/>
+<script language="JScript"><![CDATA[
+// R-stats: read live hashrate and shares for INVminer.
+// - NEB: reads <data_dir>\neb-stats.json written every 2s by invminer-neb.exe (validated by PID & mtime).
+// - Proxima / QUAN / NOID: queries local HTTP API http://<api.host>:<api.port>/stats.
+// Never reports temperatures or fans (RigeOS Win Client reads its own sensors).
+var request = readRequest();
+var state = request.state || {};
+var coin = state.coin || "";
+
+function isRate(v) {
+    return typeof v === "number" && isFinite(v) && v >= 0;
+}
+
+function isCount(v) {
+    return typeof v === "number" && isFinite(v) && v >= 0 && Math.floor(v) === v;
+}
+
+function isArray(v) {
+    return Object.prototype.toString.call(v) === "[object Array]";
+}
+
+function normalizeVersion(v) {
+    return typeof v === "string" && v.length > 0 ? v.replace(/\+/g, ".") : null;
+}
+
+function joinWin(base, leaf) {
+    return base.replace(/[\\\/]+$/, "") + "\\" + leaf;
+}
+
+function readNebStats() {
+    var dataDir = request.data_dir || request.package_dir;
+    if (!dataDir) return {};
+    var path = joinWin(dataDir, "neb-stats.json");
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    if (!fso.FileExists(path)) return {};
+
+    var file = fso.GetFile(path);
+    var mtimeSec = new Date(file.DateLastModified).getTime() / 1000;
+    var nowSec = new Date().getTime() / 1000;
+    // invminer-neb rewrites neb-stats.json every 2 seconds; reject stale files (> 15 s).
+    if (!isFinite(mtimeSec) || Math.abs(nowSec - mtimeSec) > 15) return {};
+
+    var text = "";
+    var ts = fso.OpenTextFile(path, 1, false);
+    try {
+        text = ts.ReadAll();
+    } finally {
+        ts.Close();
+    }
+    if (!text) return {};
+
+    var data = JSON.parse(text);
+    if (isCount(data.pid) && isCount(request.pid) && data.pid !== request.pid) {
+        return {};
+    }
+
+    var stats = {};
+    // Match HiveOS h-stats.sh (v2.2.0.31/32): prefer 60s rolling rate when ready, else 10s rate.
+    var k10 = isRate(data.khs) ? data.khs : null;
+    var k60 = isRate(data.khs_60s) ? data.khs_60s : null;
+    var totalKhs = (k60 !== null && k60 > 0) ? k60 : k10;
+    if (totalKhs !== null) stats.total_hashrate_khs = totalKhs;
+
+    var hs10 = isArray(data.hs) ? data.hs : [];
+    var hs60 = isArray(data.hs_60s) ? data.hs_60s : [];
+    var buses = isArray(data.bus_numbers) ? data.bus_numbers : [];
+    var useHs60 = (k60 !== null && k60 > 0 && hs60.length === hs10.length && hs60.length > 0);
+    var scale = (k60 !== null && k60 > 0 && k10 !== null && k10 > 0) ? (k60 / k10) : 1;
+
+    if (hs10.length > 0) {
+        var devices = [];
+        for (var i = 0; i < hs10.length; i++) {
+            var dev = {index: i};
+            var rate = useHs60 ? hs60[i] : (isRate(hs10[i]) ? hs10[i] * scale : null);
+            if (isRate(rate)) dev.hashrate_khs = rate;
+            if (i < buses.length && isCount(buses[i])) dev.bus_number = buses[i];
+            devices.push(dev);
+        }
+        if (devices.length > 0) stats.devices = devices;
+    }
+
+    if (isArray(data.ar)) {
+        if (isCount(data.ar[0])) stats.accepted_shares = data.ar[0];
+        if (isCount(data.ar[1])) stats.rejected_shares = data.ar[1];
+    }
+    if (isCount(data.shares_stale)) stats.stale_shares = data.shares_stale;
+    if (typeof data.connected === "boolean") stats.pool_connected = data.connected;
+    var ver = normalizeVersion(data.ver);
+    if (ver) stats.version = ver;
+    if (typeof data.algo === "string" && data.algo.length > 0) {
+        stats.algorithm = data.algo;
+    } else if (state.algorithm) {
+        stats.algorithm = state.algorithm;
+    }
+    if (state.cpu_only === true) stats.cpu_only = true;
+    return stats;
+}
+
+function readHttpApiStats() {
+    var api = request.api || {};
+    if (!api.host || !api.port) return {};
+
+    var http = new ActiveXObject("WinHttp.WinHttpRequest.5.1");
+    http.Open("GET", "http://" + api.host + ":" + api.port + "/stats", false);
+    http.SetProxy(1);                       // direct loopback; never use system proxy
+    http.Option(6) = false;                 // do not follow redirects
+    http.SetTimeouts(500, 500, 500, 1500);  // well inside the 4-second R-stats budget
+    if (typeof api.token === "string" && api.token.length > 0) {
+        http.SetRequestHeader("Authorization", "Bearer " + api.token);
+    }
+    http.Send();
+    if (http.Status !== 200) return {};
+
+    var data = JSON.parse(http.ResponseText);
+    var stats = {};
+
+    var totalRate = isRate(data.display_work_rate)
+        ? data.display_work_rate
+        : (isRate(data.work_rate) ? data.work_rate : null);
+    if (totalRate !== null) {
+        stats.total_hashrate_khs = totalRate / 1000;
+    }
+
+    var shares = data.shares || {};
+    if (isCount(shares.accepted)) stats.accepted_shares = shares.accepted;
+    if (isCount(shares.rejected)) stats.rejected_shares = shares.rejected;
+    if (isCount(shares.stale)) stats.stale_shares = shares.stale;
+
+    // Connection status: miner-runtime exposes runtime.pool_state ("ONLINE"); Proxima exposes gpus[].connected.
+    if (data.runtime && typeof data.runtime.pool_state === "string") {
+        stats.pool_connected = (data.runtime.pool_state === "ONLINE");
+    } else if (isArray(data.gpus)) {
+        var sawConn = false, anyConn = false;
+        for (var c = 0; c < data.gpus.length; c++) {
+            if (typeof data.gpus[c].connected === "boolean") {
+                sawConn = true;
+                if (data.gpus[c].connected) anyConn = true;
+            }
+        }
+        if (sawConn) stats.pool_connected = anyConn;
+    }
+
+    var ver = normalizeVersion(data.version);
+    if (ver) stats.version = ver;
+    if (typeof data.algo === "string" && data.algo.length > 0) {
+        stats.algorithm = data.algo;
+    } else if (state.algorithm) {
+        stats.algorithm = state.algorithm;
+    }
+
+    if (isArray(data.gpus) && data.gpus.length > 0) {
+        var devices = [];
+        for (var i = 0; i < data.gpus.length; i++) {
+            var gpu = data.gpus[i];
+            if (!gpu || typeof gpu !== "object") continue;
+            var dev = {};
+            if (isCount(gpu.device)) dev.index = gpu.device;
+            else if (isCount(gpu.bus)) dev.index = gpu.bus;
+            else dev.index = i;
+
+            if (typeof gpu.pci_bus_id === "string" && gpu.pci_bus_id.length > 0) {
+                dev.pci_bus_id = gpu.pci_bus_id;
+            }
+            if (typeof gpu.uuid === "string" && gpu.uuid.length > 0) {
+                dev.uuid = gpu.uuid;
+            }
+            var gRate = isRate(gpu.display_work_rate)
+                ? gpu.display_work_rate
+                : (isRate(gpu.work_rate) ? gpu.work_rate : null);
+            if (gRate !== null) dev.hashrate_khs = gRate / 1000;
+            if (isCount(gpu.accepted)) dev.accepted_shares = gpu.accepted;
+            if (isCount(gpu.rejected)) dev.rejected_shares = gpu.rejected;
+            if (isCount(gpu.stale)) dev.stale_shares = gpu.stale;
+            devices.push(dev);
+        }
+        if (devices.length > 0) stats.devices = devices;
+    }
+
+    if (state.cpu_only === true) stats.cpu_only = true;
+    return stats;
+}
+
+var result = {};
+try {
+    result = (coin === "neb") ? readNebStats() : readHttpApiStats();
+} catch (e) {
+    result = {};
+}
+reply(result);
+]]></script>
+</job>
