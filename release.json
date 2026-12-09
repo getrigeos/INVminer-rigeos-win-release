@@ -1,6 +1,6 @@
 {
   "miner": "INVminer",
-  "version": "2.2.0.54",
+  "version": "2.2.0.55",
   "repo": "getrigeos/INVminer-rigeos-win-release",
   "coins": [
     "NEB",
@@ -10,11 +10,11 @@
     "NOID"
   ],
   "upstream": {
-    "release_url": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.2.0.54",
-    "url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.2.0.54/invminer-v2.2.0.54-windows-x86_64.zip",
-    "sha256": "403c81fb56ce09a8897caebb8a8fed048bc0c66e406589898fbfae640872dda3",
+    "release_url": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.2.0.55",
+    "url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.2.0.55/invminer-v2.2.0.55-windows-x86_64.zip",
+    "sha256": "caeba3a310664c9aa0bc0e295a0a479e1ead88855e926c3f6e32a174612cc145",
     "exe": "invminer/invminer.exe",
-    "exe_sha256": "76979e4a7821a0f07ad8289edf9fe92641fb63163978b54d6521fc57f3d4c91b",
+    "exe_sha256": "ecc807f1fa499dc8bbdb391c9ede3cf64286f76ad4e64ede734f123f8c93cbb7",
     "includes": [
       "invminer/invminer-neb.exe",
       "invminer/neb-datasets.bin",
@@ -25,9 +25,9 @@
       "invminer/THIRD-PARTY-NOTICES.txt"
     ],
     "include_sha256": {
-      "invminer/invminer-neb.exe": "6665d1d2abc329fee21ec4a7ec5f35a843cea8431bc757c07a6f7eb7c0c7f3ca",
+      "invminer/invminer-neb.exe": "0448c95c32a76a1507b42dcd26aed704839500bf3fcabb95813b86b696307be5",
       "invminer/neb-datasets.bin": "57e22a4b8aacecb2ebae62f76307ddccb04198ed5c4ba15c1dee90ca7a7c2174"
     }
   },
-  "url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.2.0.54/INVminer-rigeos-win-2.2.0.54.zip"
+  "url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.2.0.55/INVminer-rigeos-win-2.2.0.55.zip"
 }
