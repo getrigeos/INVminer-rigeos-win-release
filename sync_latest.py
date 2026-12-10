@@ -172,7 +172,7 @@ def main() -> None:
         f"- **Wrapped RigeOS asset**: `{wrapped_name}` ({wrapped_size:,} bytes)\n"
         f"  - SHA-256: `{wrapped_sha}`\n"
         f"- **Supported coins**: `NEB`, `PROX` / `PROXIMA`, `QUAN`, `NOID`\n"
-        f"- **Byte-identical official files bundled**: `invminer.exe`, `invminer-neb.exe`, `neb-datasets.bin`, "
+        f"- **Byte-identical official files bundled**: `invminer.exe`, `neb-datasets.bin`, "
         f"`BUILD-INFO.json`, `EULA.txt`, `LICENSE-NEB-Apache-2.0`, `NOTICE-NEB`, `THIRD-PARTY-NOTICES.txt`.\n",
         encoding="utf-8",
     )

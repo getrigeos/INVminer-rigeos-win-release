@@ -4,7 +4,7 @@
 <script language="JScript" src="R-io.js"/>
 <script language="JScript"><![CDATA[
 // R-config: translate a RigeOS Win Client flight sheet into INVminer CLI arguments.
-// Supports NEB (invminer-neb.exe), Proxima, QUAN, and NOID (invminer.exe).
+// Supports NEB, Proxima, QUAN, and NOID in-process via unified invminer.exe.
 var request = readRequest();
 var flight = request.flight || {};
 

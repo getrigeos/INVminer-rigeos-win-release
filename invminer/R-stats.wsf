@@ -4,7 +4,7 @@
 <script language="JScript" src="R-io.js"/>
 <script language="JScript"><![CDATA[
 // R-stats: read live hashrate and shares for INVminer.
-// - NEB: reads <data_dir>\neb-stats.json written every 2s by invminer-neb.exe (validated by PID & mtime).
+// - NEB: reads <data_dir>\neb-stats.json written every 2s by invminer.exe --coin neb (validated by PID & mtime).
 // - Proxima / QUAN / NOID: queries local HTTP API http://<api.host>:<api.port>/stats.
 // Never reports temperatures or fans (RigeOS Win Client reads its own sensors).
 var request = readRequest();

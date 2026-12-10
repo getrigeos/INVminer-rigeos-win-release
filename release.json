@@ -16,7 +16,6 @@
     "exe": "invminer/invminer.exe",
     "exe_sha256": "c543fd767b89eb489c1de5a65973796f6021cda8e20309e0ad58895ce37dd80a",
     "includes": [
-      "invminer/invminer-neb.exe",
       "invminer/neb-datasets.bin",
       "invminer/BUILD-INFO.json",
       "invminer/EULA.txt",
@@ -25,7 +24,6 @@
       "invminer/THIRD-PARTY-NOTICES.txt"
     ],
     "include_sha256": {
-      "invminer/invminer-neb.exe": "761c59024764328d4f8f0afd149bcc821a9dc20a015d7eaeb3a503d1ab374784",
       "invminer/neb-datasets.bin": "57e22a4b8aacecb2ebae62f76307ddccb04198ed5c4ba15c1dee90ca7a7c2174"
     }
   },

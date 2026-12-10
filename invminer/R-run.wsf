@@ -4,9 +4,9 @@
 <script language="JScript" src="R-io.js"/>
 <script language="JScript"><![CDATA[
 // R-run: build the final launch plan for INVminer.
-// - NEB runs bundled invminer-neb.exe directly so request.pid matches neb-stats.json's pid
-//   and RigeOS Win Client's job object controls the mining process directly.
-// - Proxima / QUAN / NOID run invminer.exe with the client-assigned local HTTP API port/token.
+// - All 4 coins (NEB, Proxima, QUAN, NOID) run in-process via the single unified invminer.exe,
+//   so request.pid matches neb-stats.json's pid and RigeOS Win Client's job object controls the miner directly.
+// - Proxima / QUAN / NOID also pass the client-assigned local HTTP API port/token.
 var request = readRequest();
 var state = request.state || {};
 var coin = state.coin || "";
@@ -50,7 +50,6 @@ if (coin === "neb") {
     var datasetFile = joinWin(request.package_dir, "neb-datasets.bin");
     args.push("--dataset", datasetFile, "--plain", "--stats", statsFile);
     reply({
-        executable: "invminer-neb.exe",
         args: args
     });
 } else {
