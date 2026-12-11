@@ -24,6 +24,8 @@ DIST_DIR = HERE / "dist"
 UPSTREAM_REPO = "getrigeos/INVminer-Release"
 WRAPPER_REPO = "getrigeos/INVminer-rigeos-win-release"
 GH_BIN = "/opt/homebrew/bin/gh" if Path("/opt/homebrew/bin/gh").exists() else "gh"
+TRUSTED_PUBLISHER_SPKI_SHA256 = "612c43a49ff25ba9ca3dc4e477e32bd76737c84a3e52b971f8677269d3b6c829"
+PUBLISHER_PUBKEY_NAME = "invminer-release-2026b.pem"
 
 
 def detect_proxy_env() -> dict[str, str]:
@@ -106,6 +108,46 @@ def main() -> None:
     api_digest = (asset.get("digest") or "").removeprefix("sha256:")
     if api_digest and official_sha != api_digest:
         sys.exit(f"official ZIP SHA-256 mismatch: expected {api_digest}, got {official_sha}")
+
+    # Mandatory Publisher Signature Gate (Owner Policy, 2026-12-12):
+    # Refuse to wrap/publish unless upstream release has valid RSA-3072 publisher .sig files
+    # for SHA256SUMS.txt, RELEASE-MANIFEST.json, and the Windows ZIP verified against trusted SPKI.
+    asset_urls = {a["name"]: a["browser_download_url"] for a in upstream.get("assets", [])}
+    req_sig_assets = [
+        PUBLISHER_PUBKEY_NAME,
+        "SHA256SUMS.txt",
+        "SHA256SUMS.txt.sig",
+        "RELEASE-MANIFEST.json",
+        "RELEASE-MANIFEST.json.sig",
+        f"{asset['name']}.sig",
+    ]
+    missing_sig = [n for n in req_sig_assets if n not in asset_urls]
+    if missing_sig:
+        sys.exit(f"PUBLISHER_SIGNATURE_GATE FAILED: upstream {tag} missing required signature assets: {missing_sig}")
+    sig_dir = DIST_DIR / f".sig-verify-{tag}"
+    sig_dir.mkdir(parents=True, exist_ok=True)
+    for name in req_sig_assets:
+        subprocess.run(
+            ["curl", "-fsSL", "--retry", "2", "--max-time", "60", "-o", str(sig_dir / name), asset_urls[name]],
+            env=env,
+            check=True,
+        )
+    pub_der = subprocess.check_output(
+        ["openssl", "pkey", "-pubin", "-in", str(sig_dir / PUBLISHER_PUBKEY_NAME), "-outform", "DER"]
+    )
+    actual_spki = hashlib.sha256(pub_der).hexdigest()
+    if actual_spki != TRUSTED_PUBLISHER_SPKI_SHA256:
+        sys.exit(f"PUBLISHER_SIGNATURE_GATE FAILED: {PUBLISHER_PUBKEY_NAME} SPKI {actual_spki} != {TRUSTED_PUBLISHER_SPKI_SHA256}")
+    for data_file, sig_file in [
+        (sig_dir / "SHA256SUMS.txt", sig_dir / "SHA256SUMS.txt.sig"),
+        (sig_dir / "RELEASE-MANIFEST.json", sig_dir / "RELEASE-MANIFEST.json.sig"),
+        (official_zip, sig_dir / f"{asset['name']}.sig"),
+    ]:
+        subprocess.run(
+            ["openssl", "dgst", "-sha256", "-verify", str(sig_dir / PUBLISHER_PUBKEY_NAME),
+             "-signature", str(sig_file), str(data_file)],
+            check=True,
+        )
 
     # Inspect member hashes inside official ZIP
     rel_path = HERE / "release.json"
