@@ -7,7 +7,8 @@
     "PROX",
     "PROXIMA",
     "QUAN",
-    "NOID"
+    "NOID",
+    "MCA"
   ],
   "upstream": {
     "release_url": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.1",
