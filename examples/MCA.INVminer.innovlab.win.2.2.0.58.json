@@ -1,0 +1,26 @@
+{
+  "name": "MCA.INVminer.innovlab.win.2.2.0.58",
+  "coin": "MCA",
+  "items": [
+    {
+      "miner": "custom",
+      "pool_urls": [
+        "stratum+ssl://fast-hk1.innovpool.com:23943",
+        "stratum+ssl://fast-hk2.innovpool.com:23943",
+        "stratum+ssl://hk.innovpool.com:23943",
+        "stratum+ssl://hk2.innovpool.com:23943"
+      ],
+      "miner_config": {
+        "miner": "INVminer",
+        "software_version": "2.2.0.58",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.2.0.58/INVminer-rigeos-win-2.2.0.58.zip",
+        "cuda": true,
+        "cpu": false,
+        "opencl": false,
+        "template": "%WAL%.%WORKER_NAME%",
+        "url": "stratum+ssl://fast-hk1.innovpool.com:23943",
+        "pass": "x"
+      }
+    }
+  ]
+}

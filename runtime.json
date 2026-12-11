@@ -10,7 +10,9 @@
     "PROX": "proxima",
     "PROXIMA": "proxima",
     "QUAN": "quan",
-    "NOID": "noid"
+    "NOID": "noid",
+    "MCA": "mca",
+    "MERCATURA": "mca"
   },
   "algorithm_aliases": {
     "nebhash": "neb",
@@ -19,7 +21,10 @@
     "proxima-v6": "proxima",
     "quantus": "quan",
     "poseidon2": "quan",
-    "parano1d": "noid"
+    "parano1d": "noid",
+    "mercahash": "mca",
+    "mercahash-v2": "mca",
+    "mercahash_v2": "mca"
   },
   "pool_format": "stratum",
   "tls": true,

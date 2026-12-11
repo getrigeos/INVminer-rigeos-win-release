@@ -4,7 +4,7 @@
 <script language="JScript" src="R-io.js"/>
 <script language="JScript"><![CDATA[
 // R-config: translate a RigeOS Win Client flight sheet into INVminer CLI arguments.
-// Supports NEB, Proxima, QUAN, and NOID in-process via unified invminer.exe.
+// Supports NEB, Proxima, QUAN, NOID, and MCA in-process via unified invminer.exe.
 var request = readRequest();
 var flight = request.flight || {};
 
@@ -19,14 +19,20 @@ var COIN_MAP = {
     quantus: "quan",
     poseidon2: "quan",
     noid: "noid",
-    parano1d: "noid"
+    parano1d: "noid",
+    mca: "mca",
+    mercatura: "mca",
+    mercahash: "mca",
+    "mercahash-v2": "mca",
+    mercahash_v2: "mca"
 };
 
 var ALGO_LABELS = {
     neb: "nebhash",
     proxima: "proxima",
     quan: "quan",
-    noid: "noid"
+    noid: "noid",
+    mca: "mercahash-v2"
 };
 
 function trim(s) {
@@ -79,9 +85,9 @@ if (password.length > 0) {
     args.push("-p", password);
 }
 
-// --pool-failover-mode is supported by neb, proxima, and noid (not quan).
+// --pool-failover-mode is supported by neb, proxima, noid, and mca (not quan).
 var failoverMode = trim(flight.failover_mode).toLowerCase();
-if ((coin === "neb" || coin === "proxima" || coin === "noid") &&
+if ((coin === "neb" || coin === "proxima" || coin === "noid" || coin === "mca") &&
     (failoverMode === "primary" || failoverMode === "rotate")) {
     args.push("--pool-failover-mode", failoverMode);
 }
