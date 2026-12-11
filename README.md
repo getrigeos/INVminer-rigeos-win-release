@@ -13,10 +13,10 @@ RigeOS Windows miner package wrapping the official [INVminer](https://github.com
 
 ```sh
 python3 pack.py --sdk ../rigeos-win-miner-sdk --output dist
-python3 pack.py --verify dist/INVminer-rigeos-win-2.3.0.1.zip \
+python3 pack.py --verify dist/INVminer-rigeos-win-2.3.0.2.zip \
   --sdk ../rigeos-win-miner-sdk \
-  --upstream dist/invminer-v2.3.0.1-windows-x86_64.zip \
-  --public-url https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.1/INVminer-rigeos-win-2.3.0.1.zip
+  --upstream dist/invminer-v2.3.0.2-windows-x86_64.zip \
+  --public-url https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.2/INVminer-rigeos-win-2.3.0.2.zip
 ```
 
 Example Windows flight sheets (wallet-free) are under `examples/`.
