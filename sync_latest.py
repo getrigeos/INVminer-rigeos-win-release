@@ -172,6 +172,7 @@ def main() -> None:
     install_url = f"https://github.com/{WRAPPER_REPO}/releases/download/{tag}/{wrapped_name}"
 
     rel["version"] = version
+    rel.pop("revision", None)  # 新的官方版本从首个封装开始，不带 -rN
     rel["upstream"]["release_url"] = f"https://github.com/{UPSTREAM_REPO}/releases/tag/{tag}"
     rel["upstream"]["url"] = asset["browser_download_url"]
     rel["upstream"]["sha256"] = official_sha

@@ -119,11 +119,9 @@ if (!userWrote(GROUPS.login)) {
     } else if (flight.worker_in_login === false) {
         user = account || login;
         if (worker) user = user + "." + worker;
-    } else if (coin === "neb") {
-        // 旧客户端（无 worker_in_login）：NEB 保持用 login。
-        user = login;
     } else {
-        // 旧客户端：非 NEB 在钱包无点时把 worker 拼进 -u（保持旧的点号判断）。
+        // 旧客户端（无 worker_in_login）：所有币种（含 NEB）在钱包无点时把 worker 拼进 -u（保持旧的点号判断）。
+        // NEB 以前另发 -w worker，现在不再另发，改为拼进 -u，worker 名不丢（模板 %WAL% 的旧 NEB 表也一样）。
         user = login;
         if (worker && user.indexOf(".") < 0) user = user + "." + worker;
     }

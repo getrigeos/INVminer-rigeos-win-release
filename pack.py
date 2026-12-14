@@ -51,7 +51,9 @@ def main() -> None:
                      help="Path to rigeos-win-miner-sdk checkout (SDK >= 1.1.0)")
     cli.add_argument("--output", type=Path, default=HERE / "dist", help="Output directory for wrapped ZIP")
     cli.add_argument("--upstream", type=Path, help="Local copy of official invminer-vX-windows-x86_64.zip")
-    cli.add_argument("--revision", type=int, default=0, help="R-script revision N for -rN suffix (0 for initial)")
+    # 同一官方版本的 R-* 修复用 -rN：默认取 release.json 的 revision（没有就是 0，即首个封装）。
+    cli.add_argument("--revision", type=int, default=int(RELEASE.get("revision", 0)),
+                     help="R-script revision N for -rN suffix (default: release.json revision, 0 for initial)")
     cli.add_argument("--verify", type=Path, help="Verify an existing wrapped ZIP instead of packing")
     cli.add_argument("--public-url", help="Anonymous GitHub Release URL to download back and verify")
     opt = cli.parse_args()
