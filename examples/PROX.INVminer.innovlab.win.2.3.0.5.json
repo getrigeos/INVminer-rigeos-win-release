@@ -1,5 +1,5 @@
 {
-  "name": "PROX.INVminer.innovlab.win.2.3.0.4",
+  "name": "PROX.INVminer.innovlab.win.2.3.0.5",
   "coin": "PROX",
   "items": [
     {
@@ -11,8 +11,8 @@
       ],
       "miner_config": {
         "miner": "INVminer",
-        "software_version": "2.3.0.4",
-        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.4/INVminer-rigeos-win-2.3.0.4.zip",
+        "software_version": "2.3.0.5",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.5/INVminer-rigeos-win-2.3.0.5.zip",
         "cuda": true,
         "cpu": false,
         "opencl": false,
