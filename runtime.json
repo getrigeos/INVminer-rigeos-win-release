@@ -35,20 +35,6 @@
   "wire_login": "wallet.worker",
   "failover": "selectable",
   "reserved_prefixes": [
-    "--coin",
-    "-a",
-    "--pool",
-    "-o",
-    "--user",
-    "-u",
-    "--worker",
-    "-w",
-    "--pass",
-    "-p",
-    "--devices",
-    "-d",
-    "--device",
-    "--pool-failover-mode",
     "--api-port",
     "--api-token",
     "--stats",
@@ -71,7 +57,75 @@
     "--locked-core-clock",
     "--lock-mem",
     "--temp-limit",
-    "--temp-stop",
-    "--fee-percent"
+    "--temp-stop"
+  ],
+  "reserved_args": {
+    "client": [
+      "--api-port",
+      "--api-token",
+      "--stats",
+      "--dataset",
+      "--plain",
+      "--config"
+    ],
+    "info": [
+      "--help",
+      "-h",
+      "--version",
+      "-V",
+      "--build-info",
+      "--self-test",
+      "--selftest",
+      "--benchmark"
+    ],
+    "overclock": [
+      "--oc-*",
+      "--power-limit",
+      "--gpu-core-offset",
+      "--gpu-memory-offset",
+      "--lock-core",
+      "--locked-core-clock",
+      "--lock-mem",
+      "--temp-limit",
+      "--temp-stop"
+    ]
+  },
+  "business_args": {
+    "algorithm": [
+      "--coin",
+      "-a"
+    ],
+    "pools": [
+      "-o",
+      "--pool"
+    ],
+    "login": [
+      "-u",
+      "--user"
+    ],
+    "worker": [
+      "-w",
+      "--worker"
+    ],
+    "password": [
+      "-p",
+      "--pass"
+    ],
+    "devices": [
+      "-d",
+      "--devices",
+      "--device"
+    ],
+    "failover_mode": [
+      "--pool-failover-mode"
+    ],
+    "backends": [
+      "--cpu",
+      "--cpu-only"
+    ]
+  },
+  "cpu_only_coins": [
+    "NEB",
+    "NOID"
   ]
 }

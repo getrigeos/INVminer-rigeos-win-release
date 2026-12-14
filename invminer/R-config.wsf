@@ -3,8 +3,8 @@
 <script language="JScript" src="vendor/json3.js"/>
 <script language="JScript" src="R-io.js"/>
 <script language="JScript"><![CDATA[
-// R-config: translate a RigeOS Win Client flight sheet into INVminer CLI arguments.
-// Supports NEB, Proxima, QUAN, NOID, and MCA in-process via unified invminer.exe.
+// R-config：把 RigeOS Win Client 飞行表字段翻译成 INVminer 参数，不改写飞行表值。
+// 统一的 invminer.exe 进程内支持 NEB、Proxima、QUAN、NOID、MCA。
 var request = readRequest();
 var flight = request.flight || {};
 
@@ -44,75 +44,125 @@ function fail(message) {
     WScript.Quit(1);
 }
 
-var rawAlgo = trim(flight.algorithm).toLowerCase();
-var rawCoin = trim(flight.coin).toLowerCase();
-var coin = COIN_MAP[rawAlgo] || COIN_MAP[rawCoin] || "";
-if (!coin) {
-    fail("unsupported coin/algorithm: coin=" + rawCoin + " algorithm=" + rawAlgo);
+// 额外参数原样、按原顺序追加在最后；每组参数与 runtime.json 的 business_args 一一对应：
+// 用户在额外参数里写了该组任一参数（精确名或 名=值），本组就不再生成。
+var extra = flight.extra_args || [];
+function userWrote(names) {
+    for (var i = 0; i < extra.length; i++) {
+        var tok = String(extra[i]);
+        for (var j = 0; j < names.length; j++) {
+            if (tok === names[j] || tok.indexOf(names[j] + "=") === 0) return true;
+        }
+    }
+    return false;
+}
+// 额外参数里第一个 --coin / -a 的值（支持 --coin x、--coin=x、-a x、-a=x），没写返回 ""。
+function userCoin() {
+    for (var i = 0; i < extra.length; i++) {
+        var tok = String(extra[i]);
+        if (tok === "--coin" || tok === "-a") return trim(String(i + 1 < extra.length ? extra[i + 1] : ""));
+        if (tok.indexOf("--coin=") === 0) return trim(tok.slice(7));
+        if (tok.indexOf("-a=") === 0) return trim(tok.slice(3));
+    }
+    return "";
 }
 
+var GROUPS = {
+    algorithm: ["--coin", "-a"],
+    pools: ["-o", "--pool"],
+    login: ["-u", "--user"],
+    worker: ["-w", "--worker"],
+    password: ["-p", "--pass"],
+    devices: ["-d", "--devices", "--device"],
+    failover_mode: ["--pool-failover-mode"],
+    backends: ["--cpu", "--cpu-only"]
+};
+
+// 传给矿工的 --coin 直接用 flight.algorithm（客户端已按 runtime.json 做兼容映射），不改写。
+// COIN_MAP 只用来推出内部类别 coin：决定 NEB 分支、reply.coin，以及 R-run/R-stats 走哪条统计路径。
+// 用户在额外参数里写了 --coin/-a 时按用户写的值判断；未知值不失败，按非 NEB（HTTP API）路径走，由矿工自己报错。
+var algoValue = trim(flight.algorithm);
+var rawUser = userCoin().toLowerCase();
+var rawAlgo = algoValue.toLowerCase();
+var rawCoin = trim(flight.coin).toLowerCase();
+var coin = COIN_MAP[rawUser] || COIN_MAP[rawAlgo] || COIN_MAP[rawCoin] || rawUser || rawAlgo || rawCoin;
+
 var pools = flight.pools || [];
-if (!pools.length) {
+if (!pools.length && !userWrote(GROUPS.pools)) {
     fail("flight.pools must contain at least one pool URL");
 }
 
-var login = trim(flight.login) || trim(flight.account);
-if (!login) {
-    fail("flight.login/account is required");
+var args = [];
+if (!userWrote(GROUPS.algorithm)) {
+    // 极旧请求没有 algorithm 时，退回按 flight.coin 推出的类别（与改前一致）。
+    var coinArg = algoValue || (COIN_MAP[rawCoin] ? coin : "");
+    if (coinArg) args.push("--coin", coinArg);
 }
-var worker = trim(flight.worker);
-
-var args = ["--coin", coin];
-for (var i = 0; i < pools.length; i++) {
-    var pool = trim(String(pools[i]));
-    if (pool) args.push("-o", pool);
-}
-
-if (coin === "neb") {
-    args.push("-u", login);
-    if (worker) args.push("-w", worker);
-} else {
-    // invminer.exe (proxima/quan/noid) takes worker via wallet.worker in -u (no --worker flag).
-    var user = login;
-    if (worker && user.indexOf(".") < 0) {
-        user = user + "." + worker;
+if (!userWrote(GROUPS.pools)) {
+    for (var i = 0; i < pools.length; i++) {
+        var pool = trim(String(pools[i]));
+        if (pool) args.push("-o", pool);
     }
+}
+
+// worker 一律放进 -u（钱包.worker），所有币种（含 NEB）都不再另发 -w，与 Linux h-config 一致。
+var account = trim(flight.account);
+var login = trim(flight.login) || account;
+var worker = trim(flight.worker);
+if (!userWrote(GROUPS.login)) {
+    var user;
+    if (userWrote(GROUPS.worker)) {
+        // 用户在额外参数里自己写了 -w/--worker：-u 只发不带 worker 的账户。
+        user = account || login;
+    } else if (flight.worker_in_login === true) {
+        user = login;
+    } else if (flight.worker_in_login === false) {
+        user = account || login;
+        if (worker) user = user + "." + worker;
+    } else if (coin === "neb") {
+        // 旧客户端（无 worker_in_login）：NEB 保持用 login。
+        user = login;
+    } else {
+        // 旧客户端：非 NEB 在钱包无点时把 worker 拼进 -u（保持旧的点号判断）。
+        user = login;
+        if (worker && user.indexOf(".") < 0) user = user + "." + worker;
+    }
+    if (!user) fail("flight.login/account is required");
     args.push("-u", user);
 }
 
 var password = typeof flight.password === "string" ? flight.password : "";
-if (password.length > 0) {
+if (password.length > 0 && !userWrote(GROUPS.password)) {
     args.push("-p", password);
 }
 
-// --pool-failover-mode is supported by neb, proxima, noid, and mca (not quan).
+// --pool-failover-mode 只有 neb、proxima、noid、mca 支持（quan 不支持）。
 var failoverMode = trim(flight.failover_mode).toLowerCase();
 if ((coin === "neb" || coin === "proxima" || coin === "noid" || coin === "mca") &&
-    (failoverMode === "primary" || failoverMode === "rotate")) {
+    (failoverMode === "primary" || failoverMode === "rotate") && !userWrote(GROUPS.failover_mode)) {
     args.push("--pool-failover-mode", failoverMode);
 }
 
+// 纯 CPU 只有 NOID（--cpu-only）和 NEB（--cpu）支持，见 runtime.json 的 cpu_only_coins；
+// 其他币种由客户端在导入时告警。
 var backends = flight.backends || {};
 var cpuOnly = (backends.cpu === true && backends.cuda === false);
-if (cpuOnly && coin === "noid") {
-    args.push("--cpu-only");
-} else if (cpuOnly && coin === "neb") {
-    args.push("--cpu");
+if (cpuOnly && (coin === "noid" || coin === "neb")) {
+    if (!userWrote(GROUPS.backends)) args.push(coin === "noid" ? "--cpu-only" : "--cpu");
 } else {
     var devices = trim(flight.devices);
-    if (devices && devices.toLowerCase() !== "all") {
+    if (devices && devices.toLowerCase() !== "all" && !userWrote(GROUPS.devices)) {
         args.push("-d", devices);
     }
 }
 
-var extra = flight.extra_args || [];
 for (var j = 0; j < extra.length; j++) {
     args.push(String(extra[j]));
 }
 
 reply({
     coin: coin,
-    algorithm: ALGO_LABELS[coin],
+    algorithm: ALGO_LABELS[coin] || coin,
     cpu_only: cpuOnly,
     args: args
 });
