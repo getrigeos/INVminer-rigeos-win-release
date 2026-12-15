@@ -134,9 +134,10 @@ if (password.length > 0 && !userWrote(GROUPS.password)) {
     args.push("-p", password);
 }
 
-// --pool-failover-mode 只有 neb、proxima、noid、mca 支持（quan 不支持）.
+// --pool-failover-mode 只有 neb、proxima、noid 支持. quan 不支持; mca 也不支持:
+// invminer 2.3.0.5 把它当作 NOID 专属参数, mca 带上就报 UM-CFG-0004 并退出 (60402 实测 2026-12-15).
 var failoverMode = trim(flight.failover_mode).toLowerCase();
-if ((coin === "neb" || coin === "proxima" || coin === "noid" || coin === "mca") &&
+if ((coin === "neb" || coin === "proxima" || coin === "noid") &&
     (failoverMode === "primary" || failoverMode === "rotate") && !userWrote(GROUPS.failover_mode)) {
     args.push("--pool-failover-mode", failoverMode);
 }

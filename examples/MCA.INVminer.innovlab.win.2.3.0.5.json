@@ -21,7 +21,7 @@
         "template": "%WAL%.%WORKER_NAME%",
         "url": "stratum+ssl://fast-hk1.innovpool.com:23943",
         "pass": "x",
-        "user_config": "--coin mca --pool-failover-mode primary"
+        "user_config": "--coin mca"
       }
     }
   ]
