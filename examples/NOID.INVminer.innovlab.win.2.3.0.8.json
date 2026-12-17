@@ -1,5 +1,5 @@
 {
-  "name": "NOID.INVminer.innovlab.win.2.3.0.7",
+  "name": "NOID.INVminer.innovlab.win.2.3.0.8",
   "coin": "NOID",
   "items": [
     {
@@ -13,8 +13,8 @@
       ],
       "miner_config": {
         "miner": "INVminer",
-        "software_version": "2.3.0.7",
-        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.7/INVminer-rigeos-win-2.3.0.7.zip",
+        "software_version": "2.3.0.8",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.8/INVminer-rigeos-win-2.3.0.8.zip",
         "algo": "noid",
         "cuda": true,
         "cpu": false,
