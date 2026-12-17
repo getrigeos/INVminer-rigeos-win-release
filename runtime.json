@@ -12,7 +12,8 @@
     "QUAN": "quan",
     "NOID": "noid",
     "MCA": "mca",
-    "MERCATURA": "mca"
+    "MERCATURA": "mca",
+    "Z0": "z0"
   },
   "algorithm_aliases": {
     "nebhash": "neb",
@@ -24,7 +25,9 @@
     "parano1d": "noid",
     "mercahash": "mca",
     "mercahash-v2": "mca",
-    "mercahash_v2": "mca"
+    "mercahash_v2": "mca",
+    "z0-qpow": "z0",
+    "z0qpow": "z0"
   },
   "pool_format": "stratum",
   "tls": true,

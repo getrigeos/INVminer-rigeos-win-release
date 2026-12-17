@@ -1,0 +1,28 @@
+{
+  "name": "Z0.INVminer.innovlab.win.eu.2.3.0.8",
+  "coin": "Z0",
+  "items": [
+    {
+      "miner": "custom",
+      "pool_urls": [
+        "stratum+ssl://fast1-ru.innovpool.com:24143",
+        "stratum+ssl://fast2-ru.innovpool.com:24143",
+        "stratum+ssl://eu3.innovpool.com:24143",
+        "stratum+ssl://global.innovpool.com:24143"
+      ],
+      "miner_config": {
+        "miner": "INVminer",
+        "software_version": "2.3.0.8",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.8/INVminer-rigeos-win-2.3.0.8.zip",
+        "cuda": true,
+        "cpu": false,
+        "opencl": false,
+        "algo": "z0",
+        "template": "%WAL%.%WORKER_NAME%",
+        "url": "stratum+ssl://fast1-ru.innovpool.com:24143",
+        "pass": "x",
+        "user_config": "--coin z0"
+      }
+    }
+  ]
+}

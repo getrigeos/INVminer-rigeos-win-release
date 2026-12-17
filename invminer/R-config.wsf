@@ -4,7 +4,7 @@
 <script language="JScript" src="R-io.js"/>
 <script language="JScript"><![CDATA[
 // R-config：把 RigeOS Win Client 飞行表字段翻译成 INVminer 参数，不改写飞行表值.
-// 统一的 invminer.exe 进程内支持 NEB、Proxima、QUAN、NOID、MCA.
+// 统一的 invminer.exe 进程内支持 NEB、Proxima、QUAN、NOID、MCA、Z0.
 var request = readRequest();
 var flight = request.flight || {};
 
@@ -24,7 +24,10 @@ var COIN_MAP = {
     mercatura: "mca",
     mercahash: "mca",
     "mercahash-v2": "mca",
-    mercahash_v2: "mca"
+    mercahash_v2: "mca",
+    z0: "z0",
+    "z0-qpow": "z0",
+    z0qpow: "z0"
 };
 
 var ALGO_LABELS = {
@@ -32,7 +35,8 @@ var ALGO_LABELS = {
     proxima: "proxima",
     quan: "quan",
     noid: "noid",
-    mca: "mercahash-v2"
+    mca: "mercahash-v2",
+    z0: "z0"
 };
 
 function trim(s) {
