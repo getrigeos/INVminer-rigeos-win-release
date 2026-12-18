@@ -1,5 +1,5 @@
 {
-  "name": "MCA.INVminer.innovlab.win.2.3.0.10",
+  "name": "MCA.INVminer.innovlab.win.2.3.0.11",
   "coin": "MCA",
   "items": [
     {
@@ -12,8 +12,8 @@
       ],
       "miner_config": {
         "miner": "INVminer",
-        "software_version": "2.3.0.10",
-        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.10/INVminer-rigeos-win-2.3.0.10.zip",
+        "software_version": "2.3.0.11",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.11/INVminer-rigeos-win-2.3.0.11.zip",
         "algo": "mca",
         "cuda": true,
         "cpu": false,
