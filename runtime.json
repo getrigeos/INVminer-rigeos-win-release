@@ -13,7 +13,9 @@
     "NOID": "noid",
     "MCA": "mca",
     "MERCATURA": "mca",
-    "Z0": "z0"
+    "Z0": "z0",
+    "TRAI": "trai",
+    "TENRAI": "trai"
   },
   "algorithm_aliases": {
     "nebhash": "neb",
@@ -27,7 +29,9 @@
     "mercahash-v2": "mca",
     "mercahash_v2": "mca",
     "z0-qpow": "z0",
-    "z0qpow": "z0"
+    "z0qpow": "z0",
+    "tenq": "trai",
+    "tenrai": "trai"
   },
   "pool_format": "stratum",
   "tls": true,

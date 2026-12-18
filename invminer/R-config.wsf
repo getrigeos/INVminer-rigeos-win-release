@@ -4,7 +4,7 @@
 <script language="JScript" src="R-io.js"/>
 <script language="JScript"><![CDATA[
 // R-config：把 RigeOS Win Client 飞行表字段翻译成 INVminer 参数，不改写飞行表值.
-// 统一的 invminer.exe 进程内支持 NEB、Proxima、QUAN、NOID、MCA、Z0.
+// 统一的 invminer.exe 进程内支持 NEB、Proxima、QUAN、NOID、MCA、Z0、TRAI.
 var request = readRequest();
 var flight = request.flight || {};
 
@@ -27,7 +27,10 @@ var COIN_MAP = {
     mercahash_v2: "mca",
     z0: "z0",
     "z0-qpow": "z0",
-    z0qpow: "z0"
+    z0qpow: "z0",
+    trai: "trai",
+    tenrai: "trai",
+    tenq: "trai"
 };
 
 var ALGO_LABELS = {
@@ -36,7 +39,8 @@ var ALGO_LABELS = {
     quan: "quan",
     noid: "noid",
     mca: "mercahash-v2",
-    z0: "z0"
+    z0: "z0",
+    trai: "tenq"
 };
 
 function trim(s) {
@@ -138,11 +142,9 @@ if (password.length > 0 && !userWrote(GROUPS.password)) {
     args.push("-p", password);
 }
 
-// --pool-failover-mode 只有 neb、proxima、noid 支持. quan 不支持; mca 也不支持:
-// invminer 2.3.0.5 把它当作 NOID 专属参数, mca 带上就报 UM-CFG-0004 并退出 (60402 实测 2026-12-15).
+// invminer 2.3.0.10 起 --pool-failover-mode 已统一支持全部币种（并兼容 priority/primary/rotate）.
 var failoverMode = trim(flight.failover_mode).toLowerCase();
-if ((coin === "neb" || coin === "proxima" || coin === "noid") &&
-    (failoverMode === "primary" || failoverMode === "rotate") && !userWrote(GROUPS.failover_mode)) {
+if ((failoverMode === "primary" || failoverMode === "priority" || failoverMode === "rotate") && !userWrote(GROUPS.failover_mode)) {
     args.push("--pool-failover-mode", failoverMode);
 }
 
