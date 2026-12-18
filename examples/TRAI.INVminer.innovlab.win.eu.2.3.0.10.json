@@ -1,0 +1,28 @@
+{
+  "name": "TRAI.INVminer.innovlab.win.eu.2.3.0.10",
+  "coin": "TRAI",
+  "items": [
+    {
+      "miner": "custom",
+      "pool_urls": [
+        "stratum+ssl://fast1-ru.innovpool.com:24243",
+        "stratum+ssl://fast2-ru.innovpool.com:24243",
+        "stratum+ssl://eu3.innovpool.com:24243",
+        "stratum+ssl://global.innovpool.com:24243"
+      ],
+      "miner_config": {
+        "miner": "INVminer",
+        "software_version": "2.3.0.10",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.10/INVminer-rigeos-win-2.3.0.10.zip",
+        "cuda": true,
+        "cpu": false,
+        "opencl": false,
+        "algo": "trai",
+        "template": "%WAL%.%WORKER_NAME%",
+        "url": "stratum+ssl://fast1-ru.innovpool.com:24243",
+        "pass": "x",
+        "user_config": "--coin trai"
+      }
+    }
+  ]
+}

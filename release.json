@@ -9,7 +9,8 @@
     "QUAN",
     "NOID",
     "MCA",
-    "Z0"
+    "Z0",
+    "TRAI"
   ],
   "upstream": {
     "release_url": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.10",
