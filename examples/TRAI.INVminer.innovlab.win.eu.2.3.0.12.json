@@ -1,5 +1,5 @@
 {
-  "name": "TRAI.INVminer.innovlab.win.eu.2.3.0.11",
+  "name": "TRAI.INVminer.innovlab.win.eu.2.3.0.12",
   "coin": "TRAI",
   "items": [
     {
@@ -12,8 +12,8 @@
       ],
       "miner_config": {
         "miner": "INVminer",
-        "software_version": "2.3.0.11",
-        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.11/INVminer-rigeos-win-2.3.0.11.zip",
+        "software_version": "2.3.0.12",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.12/INVminer-rigeos-win-2.3.0.12.zip",
         "cuda": true,
         "cpu": false,
         "opencl": false,
