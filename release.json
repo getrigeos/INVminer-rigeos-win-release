@@ -1,6 +1,6 @@
 {
   "miner": "INVminer",
-  "version": "2.3.0.12",
+  "version": "2.3.0.13",
   "repo": "getrigeos/INVminer-rigeos-win-release",
   "coins": [
     "NEB",
@@ -13,11 +13,11 @@
     "TRAI"
   ],
   "upstream": {
-    "release_url": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.12",
-    "url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.12/invminer-v2.3.0.12-windows-x86_64.zip",
-    "sha256": "5fcebd8be1494e7f6adecab179a236b7025e47c3856b59f1b1ee4cca2cec0850",
+    "release_url": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.13",
+    "url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.13/invminer-v2.3.0.13-windows-x86_64.zip",
+    "sha256": "806e15a795e713694cc84998114c16904925a4692bfb46bf2e0d1b1425d6db1e",
     "exe": "invminer/invminer.exe",
-    "exe_sha256": "23d66f1c4795c9fcfa8f7975c2e4b4a09674a52e3c35b0aa094883a5e9f04ded",
+    "exe_sha256": "0485467fa03aaeeccbe09f0f82f33e79d954cd644a92088d2c6c51fa49f7390e",
     "includes": [
       "invminer/neb-datasets.bin",
       "invminer/BUILD-INFO.json",
@@ -30,5 +30,5 @@
       "invminer/neb-datasets.bin": "57e22a4b8aacecb2ebae62f76307ddccb04198ed5c4ba15c1dee90ca7a7c2174"
     }
   },
-  "url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.12/INVminer-rigeos-win-2.3.0.12.zip"
+  "url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.13/INVminer-rigeos-win-2.3.0.13.zip"
 }
