@@ -48,11 +48,12 @@ def detect_proxy_env() -> dict[str, str]:
 
 
 def fetch_json(url: str, env: dict[str, str]) -> dict:
-    out = subprocess.check_output(
-        ["curl", "-fsSL", "--max-time", "30", "-H", "User-Agent: invminer-rigeos-sync", url],
-        env=env,
-        text=True,
-    )
+    cmd = ["curl", "-fsSL", "--max-time", "30", "-H", "User-Agent: invminer-rigeos-sync"]
+    tok = env.get("GITHUB_TOKEN") or env.get("GH_TOKEN")
+    if tok:
+        cmd += ["-H", f"Authorization: Bearer {tok}"]
+    cmd.append(url)
+    out = subprocess.check_output(cmd, env=env, text=True)
     return json.loads(out)
 
 
