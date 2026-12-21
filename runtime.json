@@ -15,7 +15,9 @@
     "MERCATURA": "mca",
     "Z0": "z0",
     "TRAI": "trai",
-    "TENRAI": "trai"
+    "TENRAI": "trai",
+    "PRL": "pearl",
+    "PEARL": "pearl"
   },
   "algorithm_aliases": {
     "nebhash": "neb",
@@ -31,7 +33,9 @@
     "z0-qpow": "z0",
     "z0qpow": "z0",
     "tenq": "trai",
-    "tenrai": "trai"
+    "tenrai": "trai",
+    "prl": "pearl",
+    "pearl-gemm": "pearl"
   },
   "pool_format": "stratum",
   "tls": true,

@@ -164,7 +164,7 @@ def main() -> None:
         exe_sha = hashlib.sha256(z.read(exe_member)).hexdigest()
         include_sha = {
             k: hashlib.sha256(z.read(k)).hexdigest()
-            for k in ("invminer/invminer-neb.exe", "invminer/neb-datasets.bin")
+            for k in ("invminer/proxima_bridge.dll", "invminer/invminer-neb.exe", "invminer/neb-datasets.bin")
             if k in names
         }
 
@@ -214,8 +214,8 @@ def main() -> None:
         f"  - SHA-256: `{official_sha}`\n"
         f"- **Wrapped RigeOS asset**: `{wrapped_name}` ({wrapped_size:,} bytes)\n"
         f"  - SHA-256: `{wrapped_sha}`\n"
-        f"- **Supported coins**: `TRAI`, `Z0`, `MCA`, `NEB`, `PROX` / `PROXIMA`, `QUAN`, `NOID`\n"
-        f"- **Byte-identical official files bundled**: `invminer.exe`, `neb-datasets.bin`, "
+        f"- **Supported coins**: `TRAI`, `PRL` / `PEARL`, `Z0`, `MCA`, `NEB`, `PROX` / `PROXIMA`, `QUAN`, `NOID`\n"
+        f"- **Byte-identical official files bundled**: `invminer.exe`, `proxima_bridge.dll`, `neb-datasets.bin`, "
         f"`BUILD-INFO.json`, `EULA.txt`, `LICENSE-NEB-Apache-2.0`, `NOTICE-NEB`, `THIRD-PARTY-NOTICES.txt`.\n",
         encoding="utf-8",
     )

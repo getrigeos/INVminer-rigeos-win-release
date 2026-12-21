@@ -30,7 +30,10 @@ var COIN_MAP = {
     z0qpow: "z0",
     trai: "trai",
     tenrai: "trai",
-    tenq: "trai"
+    tenq: "trai",
+    prl: "pearl",
+    pearl: "pearl",
+    "pearl-gemm": "pearl"
 };
 
 var ALGO_LABELS = {
@@ -40,7 +43,8 @@ var ALGO_LABELS = {
     noid: "noid",
     mca: "mercahash-v2",
     z0: "z0",
-    trai: "tenq"
+    trai: "tenq",
+    pearl: "pearl"
 };
 
 function trim(s) {
