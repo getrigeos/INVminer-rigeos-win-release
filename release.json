@@ -1,6 +1,6 @@
 {
   "miner": "INVminer",
-  "version": "2.3.0.18",
+  "version": "2.3.0.19",
   "repo": "getrigeos/INVminer-rigeos-win-release",
   "coins": [
     "NEB",
@@ -15,11 +15,11 @@
     "PEARL"
   ],
   "upstream": {
-    "release_url": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.18",
-    "url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.18/invminer-v2.3.0.18-windows-x86_64.zip",
-    "sha256": "6d7330326678623abb963b28e87a36810f550eaf9ae7334e6d0f50fc25381bff",
+    "release_url": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.19",
+    "url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.19/invminer-v2.3.0.19-windows-x86_64.zip",
+    "sha256": "b86345c453e80dafbe2c30cdd39f51d8fc80b59374309da46f491beb17126550",
     "exe": "invminer/invminer.exe",
-    "exe_sha256": "a5b4e5be94c8b65100e70e301a0f3d65ce35b5ada059ed12093e312413a6d692",
+    "exe_sha256": "dcfee1e03895b995d13cf2317dcf97f87b40038fd7e4a0ce7574e0a4dab6ebdf",
     "includes": [
       "invminer/proxima_bridge.dll",
       "invminer/neb-datasets.bin",
@@ -30,9 +30,9 @@
       "invminer/THIRD-PARTY-NOTICES.txt"
     ],
     "include_sha256": {
-      "invminer/proxima_bridge.dll": "ebee459335f694adfb8e684174c85dc1ece8a235d6bbd00a30a6ac78130bf6b9",
+      "invminer/proxima_bridge.dll": "67d2c5e3d6c0c56ff464737fb4b754a33a2c3b50a02b6814d7abd404bf764821",
       "invminer/neb-datasets.bin": "57e22a4b8aacecb2ebae62f76307ddccb04198ed5c4ba15c1dee90ca7a7c2174"
     }
   },
-  "url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.18/INVminer-rigeos-win-2.3.0.18.zip"
+  "url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.19/INVminer-rigeos-win-2.3.0.19.zip"
 }
