@@ -1,5 +1,5 @@
 {
-  "name": "Z0.INVminer.innovlab.win.hk.2.3.0.20",
+  "name": "Z0.INVminer.innovlab.win.hk.2.3.0.21",
   "coin": "Z0",
   "items": [
     {
@@ -12,8 +12,8 @@
       ],
       "miner_config": {
         "miner": "INVminer",
-        "software_version": "2.3.0.20",
-        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.20/INVminer-rigeos-win-2.3.0.20.zip",
+        "software_version": "2.3.0.21",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.21/INVminer-rigeos-win-2.3.0.21.zip",
         "cuda": true,
         "cpu": false,
         "opencl": false,
