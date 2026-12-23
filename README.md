@@ -8,16 +8,16 @@ RigeOS Windows miner package wrapping the official [INVminer](https://github.com
   - **Proxima / QUAN / NOID / MCA / Z0**: launches `invminer.exe` with the client-assigned local HTTP `--api-port` / `--api-token`; `R-stats.wsf` reads `http://127.0.0.1:<port>/stats`.
   - **NEB**: launches unified `invminer.exe --coin neb` directly in-process with `--dataset`, `--plain`, and `--stats <data_dir>\neb-stats.json`; `R-stats.wsf` reads `neb-stats.json` after validating file freshness and PID match.
 - Contains no wallet, pool account, password, or launcher scripts. Overclocking, fans, and temperature protection are managed by RigeOS Win Client.
-- Business parameters stay visible in the flight sheet: `--coin` is the flight sheet's algorithm as-is, the worker goes into `-u wallet.worker` for every coin (no separate `-w`), and if the extra arguments already contain a parameter R-config would generate (`--coin`/`-a`, `-o`/`--pool`, `-u`/`--user`, `-w`/`--worker`, `-p`/`--pass`, `-d`/`--devices`/`--device`, `--pool-failover-mode`, `--cpu`/`--cpu-only`), R-config does not generate that group again; `runtime.json` lists these groups in `business_args`. `reserved_args` only blocks client wiring, overclocking and info-only parameters. CPU-only mining works for NEB and NOID only (`cpu_only_coins`). `--pool-failover-mode` works universally across all 7 coins starting in INVminer 2.3.0.21 (`primary`, `priority`, `rotate`).
+- Business parameters stay visible in the flight sheet: `--coin` is the flight sheet's algorithm as-is, the worker goes into `-u wallet.worker` for every coin (no separate `-w`), and if the extra arguments already contain a parameter R-config would generate (`--coin`/`-a`, `-o`/`--pool`, `-u`/`--user`, `-w`/`--worker`, `-p`/`--pass`, `-d`/`--devices`/`--device`, `--pool-failover-mode`, `--cpu`/`--cpu-only`), R-config does not generate that group again; `runtime.json` lists these groups in `business_args`. `reserved_args` only blocks client wiring, overclocking and info-only parameters. CPU-only mining works for NEB and NOID only (`cpu_only_coins`). `--pool-failover-mode` works universally across all 7 coins starting in INVminer 2.3.0.22 (`primary`, `priority`, `rotate`).
 
 ## Build and verify
 
 ```sh
 python3 pack.py --sdk ../rigeos-win-miner-sdk --output dist
-python3 pack.py --verify dist/INVminer-rigeos-win-2.3.0.21.zip \
+python3 pack.py --verify dist/INVminer-rigeos-win-2.3.0.22.zip \
   --sdk ../rigeos-win-miner-sdk \
-  --upstream dist/invminer-v2.3.0.21-windows-x86_64.zip \
-  --public-url https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.21/INVminer-rigeos-win-2.3.0.21.zip
+  --upstream dist/invminer-v2.3.0.22-windows-x86_64.zip \
+  --public-url https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.22/INVminer-rigeos-win-2.3.0.22.zip
 ```
 
 Example Windows flight sheets (wallet-free) are under `examples/`.
@@ -34,5 +34,5 @@ Example Windows flight sheets (wallet-free) are under `examples/`.
   - **Proxima / QUAN / NOID / MCA / Z0**：启动 `invminer.exe` 并绑定客户端分配的本地 `--api-port` / `--api-token`，由 `R-stats.wsf` 请求 `GET /stats` 读取实时算力与份额。
   - **NEB**：直接以单进程方式启动 `invminer.exe --coin neb`，写入 `<data_dir>\neb-stats.json`，由 `R-stats.wsf` 校验文件新鲜度与 PID 一致后上报（优先采用 60s 滚动均速）。
 - 不含任何钱包地址、矿池账户、密码或测试机状态；超频、风扇与温控统一交由 RigeOS Win Client 管理。
-- 业务参数一律在飞行表里体现：`--coin` 直接用飞行表的算法值，所有币种的 worker 都写进 `-u 钱包.worker`（不再另发 `-w`）；额外参数里已经写了 R-config 会生成的参数（`--coin`/`-a`、`-o`/`--pool`、`-u`/`--user`、`-w`/`--worker`、`-p`/`--pass`、`-d`/`--devices`/`--device`、`--pool-failover-mode`、`--cpu`/`--cpu-only`），R-config 就不再生成该组；这些分组列在 `runtime.json` 的 `business_args`。`reserved_args` 只拦客户端技术接线、超频和只打印信息的参数。纯 CPU 只支持 NEB 和 NOID（`cpu_only_coins`）。`--pool-failover-mode` 自 INVminer 2.3.0.21 起已统一支持全部 7 个币种（兼容 `primary`、`priority`、`rotate`）。
+- 业务参数一律在飞行表里体现：`--coin` 直接用飞行表的算法值，所有币种的 worker 都写进 `-u 钱包.worker`（不再另发 `-w`）；额外参数里已经写了 R-config 会生成的参数（`--coin`/`-a`、`-o`/`--pool`、`-u`/`--user`、`-w`/`--worker`、`-p`/`--pass`、`-d`/`--devices`/`--device`、`--pool-failover-mode`、`--cpu`/`--cpu-only`），R-config 就不再生成该组；这些分组列在 `runtime.json` 的 `business_args`。`reserved_args` 只拦客户端技术接线、超频和只打印信息的参数。纯 CPU 只支持 NEB 和 NOID（`cpu_only_coins`）。`--pool-failover-mode` 自 INVminer 2.3.0.22 起已统一支持全部 7 个币种（兼容 `primary`、`priority`、`rotate`）。
 - 示例 Windows 飞行表位于 `examples/` 目录（不含钱包，导入时填写）。
