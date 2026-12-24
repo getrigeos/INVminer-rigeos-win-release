@@ -1,5 +1,5 @@
 {
-  "name": "NEB.INVminer.innovlab.win.2.3.0.23",
+  "name": "NEB.INVminer.innovlab.win.2.3.0.25",
   "coin": "NEB",
   "items": [
     {
@@ -11,8 +11,8 @@
       ],
       "miner_config": {
         "miner": "INVminer",
-        "software_version": "2.3.0.23",
-        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.23/INVminer-rigeos-win-2.3.0.23.zip",
+        "software_version": "2.3.0.25",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.25/INVminer-rigeos-win-2.3.0.25.zip",
         "algo": "neb",
         "cuda": true,
         "cpu": false,
