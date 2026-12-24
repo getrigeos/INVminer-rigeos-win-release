@@ -1,6 +1,6 @@
 {
   "miner": "INVminer",
-  "version": "2.3.0.25",
+  "version": "2.3.0.26",
   "repo": "getrigeos/INVminer-rigeos-win-release",
   "coins": [
     "NEB",
@@ -15,11 +15,11 @@
     "PEARL"
   ],
   "upstream": {
-    "release_url": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.25",
-    "url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.25/invminer-v2.3.0.25-windows-x86_64.zip",
-    "sha256": "6a0c6a620d2059fa197be87e3339f715ca340619214d5a788c8a231fdcac1f8c",
+    "release_url": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.26",
+    "url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.26/invminer-v2.3.0.26-windows-x86_64.zip",
+    "sha256": "169a74a17a67f885eb86336b7c8389ac8199b754ee81413d195617f8fa263416",
     "exe": "invminer/invminer.exe",
-    "exe_sha256": "4564850e39d254aad3b08e9d12593415c77acd34c01254e174c513174ea13ba3",
+    "exe_sha256": "8a8dee40f423ec61441480bba74751582dc27292a32381e4ff801f06f7ca8849",
     "includes": [
       "invminer/proxima_bridge.dll",
       "invminer/neb-datasets.bin",
@@ -34,5 +34,5 @@
       "invminer/neb-datasets.bin": "57e22a4b8aacecb2ebae62f76307ddccb04198ed5c4ba15c1dee90ca7a7c2174"
     }
   },
-  "url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.25/INVminer-rigeos-win-2.3.0.25.zip"
+  "url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.26/INVminer-rigeos-win-2.3.0.26.zip"
 }
